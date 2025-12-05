@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-4 bg-light rounded">
+  <h1>Patient Registration System</h1>
+  <p>Welcome — use the navigation to manage patients, doctors, appointments, payments, admins and schedules.</p>
+  <div class="row">
+    <div class="col-md-4">
+      <a class="btn btn-outline-primary w-100" href="{{ url_for('list_patients') }}">Manage Patients</a>
+    </div>
+    <div class="col-md-4">
+      <a class="btn btn-outline-primary w-100" href="{{ url_for('list_doctors') }}">Manage Doctors</a>
+    </div>
+    <div class="col-md-4">
+      <a class="btn btn-outline-primary w-100" href="{{ url_for('list_appointments') }}">Manage Appointments</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

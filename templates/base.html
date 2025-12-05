@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Patient Registration System{% endblock %}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <i class="fas fa-hospital-user"></i>
+          <span>MediCare System</span>
+        </div>
+        <ul class="nav-menu">
+          <li>
+            <a href="/" class="nav-link"><i class="fas fa-home"></i> Home</a>
+          </li>
+
+          <!-- Doctors Dropdown -->
+          <li class="dropdown">
+            <a href="#" class="nav-link"
+              ><i class="fas fa-user-doctor"></i> Doctors
+              <i class="fas fa-chevron-down"></i
+            ></a>
+            <div class="dropdown-content">
+              <a href="/add_doctor"><i class="fas fa-plus"></i> Add Doctor</a>
+              <a href="/view_doctors"
+                ><i class="fas fa-eye"></i> View Doctors</a
+              >
+            </div>
+          </li>
+
+          <!-- Patients Dropdown -->
+          <li class="dropdown">
+            <a href="#" class="nav-link"
+              ><i class="fas fa-user-injured"></i> Patients
+              <i class="fas fa-chevron-down"></i
+            ></a>
+            <div class="dropdown-content">
+              <a href="/add_patient"><i class="fas fa-plus"></i> Add Patient</a>
+              <a href="/view_patients"
+                ><i class="fas fa-eye"></i> View Patients</a
+              >
+            </div>
+          </li>
+
+          <!-- Appointments Dropdown -->
+          <li class="dropdown">
+            <a href="#" class="nav-link"
+              ><i class="fas fa-calendar-check"></i> Appointments
+              <i class="fas fa-chevron-down"></i
+            ></a>
+            <div class="dropdown-content">
+              <a href="/add_appointment"
+                ><i class="fas fa-plus"></i> Add Appointment</a
+              >
+              <a href="/view_appointments"
+                ><i class="fas fa-eye"></i> View Appointments</a
+              >
+            </div>
+          </li>
+
+          <!-- Schedules Dropdown -->
+          <li class="dropdown">
+            <a href="#" class="nav-link"
+              ><i class="fas fa-clock"></i> Schedules
+              <i class="fas fa-chevron-down"></i
+            ></a>
+            <div class="dropdown-content">
+              <a href="/add_schedule"
+                ><i class="fas fa-plus"></i> Add Schedule</a
+              >
+              <a href="/view_schedules"
+                ><i class="fas fa-eye"></i> View Schedules</a
+              >
+            </div>
+          </li>
+
+          <!-- Payments Dropdown -->
+          <li class="dropdown">
+            <a href="#" class="nav-link"
+              ><i class="fas fa-credit-card"></i> Payments
+              <i class="fas fa-chevron-down"></i
+            ></a>
+            <div class="dropdown-content">
+              <a href="/add_payment"><i class="fas fa-plus"></i> Add Payment</a>
+              <a href="/view_payments"
+                ><i class="fas fa-eye"></i> View Payments</a
+              >
+            </div>
+          </li>
+
+          <!-- Admins Dropdown -->
+          <li class="dropdown">
+            <a href="#" class="nav-link"
+              ><i class="fas fa-user-shield"></i> Admins
+              <i class="fas fa-chevron-down"></i
+            ></a>
+            <div class="dropdown-content">
+              <a href="/add_admin"><i class="fas fa-plus"></i> Add Admin</a>
+              <a href="/view_admins"><i class="fas fa-eye"></i> View Admins</a>
+            </div>
+          </li>
+
+          <li>
+            <a href="/view_all" class="nav-link nav-link-special"
+              ><i class="fas fa-th-large"></i> View All</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      {% block content %}
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="hero-content">
+          <h1 class="hero-title">Welcome to MediCare</h1>
+          <p class="hero-subtitle">
+            Your Complete Healthcare Management Solution
+          </p>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <i class="fas fa-user-doctor"></i>
+              <h3>Expert Doctors</h3>
+              <p>Professional Care</p>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-calendar-check"></i>
+              <h3>Easy Booking</h3>
+              <p>Quick Appointments</p>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-shield-heart"></i>
+              <h3>Secure System</h3>
+              <p>Data Protection</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View All Section -->
+      <section class="view-all-section">
+        <a href="/view_all" class="view-all-btn">
+          <i class="fas fa-th-large"></i>
+          <span>View All Records</span>
+          <p>Access complete system overview</p>
+        </a>
+      </section>
+
+      <!-- Quick Actions Section -->
+      <section class="actions-section">
+        <h2 class="section-title">Quick Actions</h2>
+        <div class="actions-grid">
+          <!-- Add Actions -->
+          <div class="action-category">
+            <h3 class="category-title">
+              <i class="fas fa-plus-circle"></i> Add New
+            </h3>
+            <div class="action-cards">
+              <a href="/add_doctor" class="action-card add-card">
+                <div class="card-icon">
+                  <i class="fas fa-user-doctor"></i>
+                </div>
+                <h4>Add Doctor</h4>
+                <p>Register new doctor</p>
+              </a>
+              <a href="/add_patient" class="action-card add-card">
+                <div class="card-icon">
+                  <i class="fas fa-user-injured"></i>
+                </div>
+                <h4>Add Patient</h4>
+                <p>Register new patient</p>
+              </a>
+              <a href="/add_appointment" class="action-card add-card">
+                <div class="card-icon">
+                  <i class="fas fa-calendar-plus"></i>
+                </div>
+                <h4>Add Appointment</h4>
+                <p>Schedule appointment</p>
+              </a>
+              <a href="/add_schedule" class="action-card add-card">
+                <div class="card-icon">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <h4>Add Schedule</h4>
+                <p>Set doctor schedule</p>
+              </a>
+              <a href="/add_payment" class="action-card add-card">
+                <div class="card-icon">
+                  <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <h4>Add Payment</h4>
+                <p>Process payment</p>
+              </a>
+              <a href="/add_admin" class="action-card add-card">
+                <div class="card-icon">
+                  <i class="fas fa-user-shield"></i>
+                </div>
+                <h4>Add Admin</h4>
+                <p>Register admin</p>
+              </a>
+            </div>
+          </div>
+
+          <!-- View Actions -->
+          <div class="action-category">
+            <h3 class="category-title">
+              <i class="fas fa-eye"></i> View Records
+            </h3>
+            <div class="action-cards">
+              <a href="/view_doctors" class="action-card view-card">
+                <div class="card-icon">
+                  <i class="fas fa-user-doctor"></i>
+                </div>
+                <h4>View Doctors</h4>
+                <p>All registered doctors</p>
+              </a>
+              <a href="/view_patients" class="action-card view-card">
+                <div class="card-icon">
+                  <i class="fas fa-users"></i>
+                </div>
+                <h4>View Patients</h4>
+                <p>All registered patients</p>
+              </a>
+              <a href="/view_appointments" class="action-card view-card">
+                <div class="card-icon">
+                  <i class="fas fa-calendar-check"></i>
+                </div>
+                <h4>View Appointments</h4>
+                <p>All appointments</p>
+              </a>
+              <a href="/view_schedules" class="action-card view-card">
+                <div class="card-icon">
+                  <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h4>View Schedules</h4>
+                <p>Doctor schedules</p>
+              </a>
+              <a href="/view_payments" class="action-card view-card">
+                <div class="card-icon">
+                  <i class="fas fa-receipt"></i>
+                </div>
+                <h4>View Payments</h4>
+                <p>Payment records</p>
+              </a>
+              <a href="/view_admins" class="action-card view-card">
+                <div class="card-icon">
+                  <i class="fas fa-user-cog"></i>
+                </div>
+                <h4>View Admins</h4>
+                <p>All administrators</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="features-section">
+        <h2 class="section-title">Why Choose MediCare?</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <i class="fas fa-bolt"></i>
+            <h3>Fast & Efficient</h3>
+            <p>Streamlined processes for quick service delivery</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-lock"></i>
+            <h3>Secure Data</h3>
+            <p>Your information is protected with advanced security</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-headset"></i>
+            <h3>24/7 Support</h3>
+            <p>Round-the-clock assistance for all your needs</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-chart-line"></i>
+            <h3>Analytics</h3>
+            <p>Comprehensive reporting and insights</p>
+          </div>
+        </div>
+      </section>
+      {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <p>
+          &copy; 2025 MediCare Patient Registration System. All rights reserved.
+        </p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

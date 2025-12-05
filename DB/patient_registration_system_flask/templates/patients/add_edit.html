@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ action }} Patient</h2>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Patient ID</label>
+    <input type="text" name="Patient_id" class="form-control" required value="{{ patient.Patient_id if patient }}">
+    {% if action == 'Edit' %}
+      <small class="text-muted">ID cannot be changed for edit (but field shown for display).</small>
+    {% endif %}
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">First Name</label>
+      <input type="text" name="Pa_First_name" class="form-control" required value="{{ patient.Pa_First_name if patient }}">
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Last Name</label>
+      <input type="text" name="Pa_Last_name" class="form-control" required value="{{ patient.Pa_Last_name if patient }}">
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Age</label>
+    <input type="number" name="Age" min="0" max="120" class="form-control" required value="{{ patient.Age if patient }}">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Disease</label>
+    <input type="text" name="Disease" class="form-control" required value="{{ patient.Disease if patient }}">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Phone</label>
+    <input type="text" name="Phone_number" class="form-control" value="{{ patient.Phone_number if patient }}">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Address</label>
+    <textarea name="Address" class="form-control">{{ patient.Address if patient }}</textarea>
+  </div>
+
+  <button class="btn btn-success">{{ action }}</button>
+  <a class="btn btn-secondary" href="{{ url_for('list_patients') }}">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin: {{ admin.Admin_id }}</h2>
+
+<table class="table table-bordered">
+  <tr><th>First Name</th><td>{{ admin.Admin_First_name }}</td></tr>
+  <tr><th>Last Name</th><td>{{ admin.Admin_Last_name }}</td></tr>
+  <tr><th>Age</th><td>{{ admin.Age }}</td></tr>
+  <tr><th>Email</th><td>{{ admin.Email }}</td></tr>
+  <tr><th>Mobile Number</th><td>{{ admin.Mobile_number }}</td></tr>
+  <tr><th>Address</th><td>{{ admin.Address }}</td></tr>
+</table>
+
+<a class="btn btn-secondary" href="{{ url_for('list_admins') }}">Back</a>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ action }} Admin</h2>
+
+<form method="post">
+  {% if action == 'Add' %}
+  <div class="mb-3">
+    <label class="form-label">Admin ID</label>
+    <input type="text" name="Admin_id" class="form-control" required value="{{ admin.Admin_id if admin }}">
+  </div>
+  {% endif %}
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">First Name</label>
+      <input type="text" name="Admin_First_name" class="form-control" required value="{{ admin.Admin_First_name if admin }}">
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Last Name</label>
+      <input type="text" name="Admin_Last_name" class="form-control" required value="{{ admin.Admin_Last_name if admin }}">
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Age</label>
+      <input type="number" name="Age" min="20" max="120" class="form-control" required value="{{ admin.Age if admin }}">
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" name="Email" class="form-control" required value="{{ admin.Email if admin }}">
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Mobile Number</label>
+      <input type="text" name="Mobile_number" class="form-control" required value="{{ admin.Mobile_number if admin }}">
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Address</label>
+    <textarea name="Address" class="form-control" rows="3" required>{{ admin.Address if admin }}</textarea>
+  </div>
+
+  <button class="btn btn-success">{{ action }}</button>
+  <a class="btn btn-secondary" href="{{ url_for('list_admins') }}">Cancel</a>
+</form>
+{% endblock %}

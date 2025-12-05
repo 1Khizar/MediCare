@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Edit Payment</h2>
+<form method="post">
+
+    <label for="Amount">Amount:</label><br>
+    <input type="number" id="Amount" name="Amount" value="{{ payment.Amount }}" required><br><br>
+
+    <label for="Payment_method">Payment Method:</label><br>
+    <select id="Payment_method" name="Payment_method" required>
+        <option value="Cash" {% if payment.Payment_method == 'Cash' %}selected{% endif %}>Cash</option>
+        <option value="Card" {% if payment.Payment_method == 'Card' %}selected{% endif %}>Card</option>
+        <option value="Online" {% if payment.Payment_method == 'Online' %}selected{% endif %}>Online</option>
+    </select><br><br>
+
+    <label for="Payment_date">Payment Date:</label><br>
+    <input type="date" id="Payment_date" name="Payment_date" value="{{ payment.Payment_date }}" required><br><br>
+
+    <label for="Payment_status">Status:</label><br>
+    <select id="Payment_status" name="Payment_status" required>
+        <option value="Pending" {% if payment.Payment_status == 'Pending' %}selected{% endif %}>Pending</option>
+        <option value="Completed" {% if payment.Payment_status == 'Completed' %}selected{% endif %}>Completed</option>
+        <option value="Failed" {% if payment.Payment_status == 'Failed' %}selected{% endif %}>Failed</option>
+    </select><br><br>
+
+    <button type="submit">Update Payment</button>
+</form>
+{% endblock %}

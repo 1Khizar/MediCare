@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Doctor: {{ doctor.Doctor_id }}</h2>
+<table class="table table-bordered">
+  <tr><th>First Name</th><td>{{ doctor.Dr_First_name }}</td></tr>
+  <tr><th>Last Name</th><td>{{ doctor.Dr_Last_name }}</td></tr>
+  <tr><th>Age</th><td>{{ doctor.Age }}</td></tr>
+  <tr><th>Qualifications</th><td>{{ doctor.Qualifications }}</td></tr>
+  <tr><th>Specialization</th><td>{{ doctor.Specialization }}</td></tr>
+  <tr><th>Location</th><td>{{ doctor.Location }}</td></tr>
+  <tr><th>Fee</th><td>{{ doctor.Fee }}</td></tr>
+  <tr><th>Mobile</th><td>{{ doctor.Mobile_number }}</td></tr>
+  <tr><th>Address</th><td>{{ doctor.Address }}</td></tr>
+</table>
+<a class="btn btn-secondary" href="{{ url_for('list_doctor') }}">Back</a>
+{% endblock %}

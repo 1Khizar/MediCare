@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Appointments</h2>
+  <a href="{{ url_for('add_appointment') }}" class="btn btn-primary">Add Appointment</a>
+</div>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Location</th><th>Status</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in appointments %}
+    <tr>
+      <td>{{ a.Appointment_id }}</td>
+      <td>{{ a.patient_first }} {{ a.patient_last }}</td>
+      <td>{{ a.doctor_first }} {{ a.doctor_last }}</td>
+      <td>{{ a.Appointment_date }}</td>
+      <td>{{ a.Appointment_time }}</td>
+      <td>{{ a.Appointment_location }}</td>
+      <td>{{ a.Appointment_status }}</td>
+      <td>
+        <a class="btn btn-sm btn-info" href="{{ url_for('view_appointment', appointment_id=a.Appointment_id) }}">View</a>
+        <a class="btn btn-sm btn-warning" href="{{ url_for('edit_appointment', appointment_id=a.Appointment_id) }}">Edit</a>
+        <form method="POST" action="{{ url_for('delete_appointment', appointment_id=a.Appointment_id) }}" style="display:inline-block">
+          <button class="btn btn-sm btn-danger" onclick="return confirm('Delete appointment?')">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

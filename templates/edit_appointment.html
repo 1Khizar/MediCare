@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Edit Appointment</h2>
+<form method="post">
+
+    <label for="Appointment_date">Date:</label><br>
+    <input type="date" id="Appointment_date" name="Appointment_date" value="{{ appointment.Appointment_date }}" required><br><br>
+
+    <label for="Appointment_time">Time:</label><br>
+    <input type="time" id="Appointment_time" name="Appointment_time" value="{{ appointment.Appointment_time }}" required><br><br>
+
+    <label for="Appointment_location">Location:</label><br>
+    <input type="text" id="Appointment_location" name="Appointment_location" value="{{ appointment.Appointment_location }}" required><br><br>
+
+    <label for="Appointment_status">Status:</label><br>
+    <select id="Appointment_status" name="Appointment_status" required>
+        <option value="Scheduled" {% if appointment.Appointment_status == 'Scheduled' %}selected{% endif %}>Scheduled</option>
+        <option value="Completed" {% if appointment.Appointment_status == 'Completed' %}selected{% endif %}>Completed</option>
+        <option value="Cancelled" {% if appointment.Appointment_status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+    </select><br><br>
+
+    <button type="submit">Update Appointment</button>
+</form>
+{% endblock %}

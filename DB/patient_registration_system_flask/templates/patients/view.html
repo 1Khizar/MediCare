@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Patient: {{ patient.Patient_id }}</h2>
+<table class="table table-bordered">
+  <tr><th>First Name</th><td>{{ patient.Pa_First_name }}</td></tr>
+  <tr><th>Last Name</th><td>{{ patient.Pa_Last_name }}</td></tr>
+  <tr><th>Age</th><td>{{ patient.Age }}</td></tr>
+  <tr><th>Disease</th><td>{{ patient.Disease }}</td></tr>
+  <tr><th>Phone</th><td>{{ patient.Phone_number }}</td></tr>
+  <tr><th>Address</th><td>{{ patient.Address }}</td></tr>
+</table>
+<a class="btn btn-secondary" href="{{ url_for('list_patients') }}">Back</a>
+{% endblock %}

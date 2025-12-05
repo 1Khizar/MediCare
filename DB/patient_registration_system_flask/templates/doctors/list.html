@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Doctor</h2>
+  <a href="{{ url_for('add_doctor') }}" class="btn btn-primary">Add Doctor</a>
+</div>
+<table class="table table-striped table-bordered">
+  <thead>
+    <tr>
+      <th>ID</th><th>Name</th><th>Age</th><th>Qualifications</th><th>Specialization</th><th>Location</th><th>Fee</th> <th>Phone</th><th>Address</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for d in doctors %}
+    <tr>
+      <td>{{ d.Doctor_id }}</td>
+      <td>{{ d.Dr_First_name }} {{ d.Dr_Last_name }}</td>
+      <td>{{ d.Age }}</td>
+      <td>{{ d.Qualifications }}</td>
+      <td>{{ d.Specialization }}</td>
+      <td>{{ d.Location }}</td>
+      <td>{{ d.Fee }}</td>
+      <td>{{ d.Mobile_number }}</td>
+      <td>{{ d.Address }}</td>
+      <td>
+        <a class="btn btn-sm btn-info" href="{{ url_for('view_doctor', doctor_id=d.Doctor_id) }}">View</a>
+        <a class="btn btn-sm btn-warning" href="{{ url_for('edit_doctor', doctor_id=d.Doctor_id) }}">Edit</a>
+        <form method="POST" action="{{ url_for('delete_doctor', doctor_id=d.Doctor_id) }}" style="display:inline-block" onsubmit="return confirm('Delete doctor?');">
+          <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

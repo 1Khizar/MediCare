@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Payment: {{ payment.Payment_id }}</h2>
+
+<table class="table table-bordered">
+  <tr><th>Appointment ID</th><td>{{ payment.Appointment_id }}</td></tr>
+  <tr><th>Amount</th><td>{{ payment.Amount }}</td></tr>
+  <tr><th>Payment Method</th><td>{{ payment.Payment_method }}</td></tr>
+  <tr><th>Payment Date</th><td>{{ payment.Payment_date }}</td></tr>
+  <tr><th>Payment Status</th><td>{{ payment.Payment_status }}</td></tr>
+</table>
+
+<form method="POST" action="{{ url_for('change_payment_status', payment_id=payment.Payment_id) }}">
+  <div class="input-group mb-3">
+    <select name="status" class="form-select">
+      <option value="Pending" {% if payment.Payment_status == 'Pending' %}selected{% endif %}>Pending</option>
+      <option value="Completed" {% if payment.Payment_status == 'Completed' %}selected{% endif %}>Completed</option>
+      <option value="Failed" {% if payment.Payment_status == 'Failed' %}selected{% endif %}>Failed</option>
+    </select>
+    <button class="btn btn-primary">Change Status</button>
+  </div>
+</form>
+
+<a class="btn btn-secondary" href="{{ url_for('list_payments') }}">Back</a>
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block title %}All Records - MediCare{% endblock %}
+
+{% block content %}
+<h2 style="text-align:center; margin-bottom:20px;">All Records</h2>
+
+<!-- Doctors -->
+<h3>Doctors</h3>
+<table border="1" cellpadding="8" style="width:100%; margin-bottom:20px;">
+  <tr>
+    <th>ID</th><th>Name</th><th>Specialization</th><th>Fee</th><th>Mobile</th><th>Actions</th>
+  </tr>
+  {% for d in doctors %}
+  <tr>
+    <td>{{ d.Doctor_id }}</td>
+    <td>{{ d.Dr_First_name }} {{ d.Dr_Last_name }}</td>
+    <td>{{ d.Specialization }}</td>
+    <td>{{ d.Fee }}</td>
+    <td>{{ d.Mobile_number }}</td>
+    <td>
+      <a href="{{ url_for('edit_doctor', doctor_id=d.Doctor_id) }}">Edit</a> |
+      <a href="{{ url_for('delete_doctor', doctor_id=d.Doctor_id) }}">Delete</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<!-- Patients -->
+<h3>Patients</h3>
+<table border="1" cellpadding="8" style="width:100%; margin-bottom:20px;">
+  <tr>
+    <th>ID</th><th>Name</th><th>Age</th><th>Disease</th><th>Mobile</th><th>Actions</th>
+  </tr>
+  {% for p in patients %}
+  <tr>
+    <td>{{ p.Patient_id }}</td>
+    <td>{{ p.Pa_First_name }} {{ p.Pa_Last_name }}</td>
+    <td>{{ p.Age }}</td>
+    <td>{{ p.Disease }}</td>
+    <td>{{ p.Phone_number }}</td>
+    <td>
+      <a href="{{ url_for('edit_patient', patient_id=p.Patient_id) }}">Edit</a> |
+      <a href="{{ url_for('delete_patient', patient_id=p.Patient_id) }}">Delete</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<!-- Appointments -->
+<h3>Appointments</h3>
+<table border="1" cellpadding="8" style="width:100%; margin-bottom:20px;">
+  <tr>
+    <th>ID</th><th>Date</th><th>Time</th><th>Location</th><th>Status</th><th>Actions</th>
+  </tr>
+  {% for a in appointments %}
+  <tr>
+    <td>{{ a.Appointment_id }}</td>
+    <td>{{ a.Appointment_date }}</td>
+    <td>{{ a.Appointment_time }}</td>
+    <td>{{ a.Appointment_location }}</td>
+    <td>{{ a.Appointment_status }}</td>
+    <td>
+      <a href="{{ url_for('edit_appointment', appointment_id=a.Appointment_id) }}">Edit</a> |
+      <a href="{{ url_for('delete_appointment', appointment_id=a.Appointment_id) }}">Delete</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<!-- Schedules -->
+<h3>Schedules</h3>
+<table border="1" cellpadding="8" style="width:100%; margin-bottom:20px;">
+  <tr>
+    <th>Schedule ID</th><th>Doctor ID</th><th>Date</th><th>Start</th><th>End</th><th>Actions</th>
+  </tr>
+  {% for s in schedules %}
+  <tr>
+    <td>{{ s.Schedule_id }}</td>
+    <td>{{ s.Doctor_id }}</td>
+    <td>{{ s.Schedule_date }}</td>
+    <td>{{ s.Schedule_start_time }}</td>
+    <td>{{ s.Schedule_end_time }}</td>
+    <td>
+      <a href="{{ url_for('edit_schedule', schedule_id=s.Schedule_id) }}">Edit</a> |
+      <a href="{{ url_for('delete_schedule', schedule_id=s.Schedule_id) }}">Delete</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<!-- Payments -->
+<h3>Payments</h3>
+<table border="1" cellpadding="8" style="width:100%; margin-bottom:20px;">
+  <tr>
+    <th>ID</th><th>Appointment ID</th><th>Amount</th><th>Method</th><th>Date</th><th>Status</th><th>Actions</th>
+  </tr>
+  {% for pay in payments %}
+  <tr>
+    <td>{{ pay.Payment_id }}</td>
+    <td>{{ pay.Appointment_id }}</td>
+    <td>{{ pay.Amount }}</td>
+    <td>{{ pay.Payment_method }}</td>
+    <td>{{ pay.Payment_date }}</td>
+    <td>{{ pay.Payment_status }}</td>
+    <td>
+      <a href="{{ url_for('edit_payment', payment_id=pay.Payment_id) }}">Edit</a> |
+      <a href="{{ url_for('delete_payment', payment_id=pay.Payment_id) }}">Delete</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<!-- Admins -->
+<h3>Admins</h3>
+<table border="1" cellpadding="8" style="width:100%; margin-bottom:20px;">
+  <tr>
+    <th>ID</th><th>Name</th><th>Email</th><th>Mobile</th><th>Actions</th>
+  </tr>
+  {% for ad in admins %}
+  <tr>
+    <td>{{ ad.Admin_id }}</td>
+    <td>{{ ad.Admin_First_name }} {{ ad.Admin_Last_name }}</td>
+    <td>{{ ad.Email }}</td>
+    <td>{{ ad.Mobile_number }}</td>
+    <td>
+      <a href="{{ url_for('edit_admin', admin_id=ad.Admin_id) }}">Edit</a> |
+      <a href="{{ url_for('delete_admin', admin_id=ad.Admin_id) }}">Delete</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% endblock %}

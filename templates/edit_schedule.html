@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+  <h2>Edit Doctor Schedule</h2>
+
+  <form action="{{ url_for('edit_schedule', schedule_id=schedule.Schedule_id) }}" method="POST">
+
+    <label for="Schedule_id">Schedule ID</label>
+    <input type="text" id="Schedule_id" name="Schedule_id" value="{{ schedule.Schedule_id }}" readonly />
+
+    <label for="Doctor_id">Doctor</label>
+    <select id="Doctor_id" name="Doctor_id" required>
+      <option value="" disabled>Select Doctor</option>
+      {% for d in doctors %}
+      <option value="{{ d.Doctor_id }}" {% if schedule.Doctor_id == d.Doctor_id %}selected{% endif %}>
+        {{ d.Dr_First_name }} {{ d.Dr_Last_name }}
+      </option>
+      {% endfor %}
+    </select>
+
+    <label for="Schedule_date">Schedule Date</label>
+    <input type="date" id="Schedule_date" name="Schedule_date" value="{{ schedule.Schedule_date }}" required />
+
+    <label for="Schedule_start_time">Start Time</label>
+    <input type="time" id="Schedule_start_time" name="Schedule_start_time" value="{{ schedule.Schedule_start_time }}" required />
+
+    <label for="Schedule_end_time">End Time</label>
+    <input type="time" id="Schedule_end_time" name="Schedule_end_time" value="{{ schedule.Schedule_end_time }}" required />
+
+    <button type="submit">Update Schedule</button>
+  </form>
+
+  <a href="{{ url_for('view_schedules') }}">Back to Schedule List</a>
+</div>
+{% endblock %}

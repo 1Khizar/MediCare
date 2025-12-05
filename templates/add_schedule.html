@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+  <h2>Add Doctor Schedule</h2>
+
+  <form action="{{ url_for('add_schedule') }}" method="POST">
+    <label for="schedule_id">Schedule ID</label>
+    <input
+      type="text"
+      id="schedule_id"
+      name="schedule_id"
+      placeholder="Enter Schedule ID"
+      required
+    />
+
+    <label for="doctor_id">Doctor</label>
+    <select id="doctor_id" name="doctor_id" required>
+      <option value="" disabled selected>Select Doctor</option>
+      {% for d in doctors %}
+      <option value="{{ d.Doctor_id }}">
+        {{ d.Dr_First_name }} {{ d.Dr_Last_name }} ({{ d.Doctor_id }})
+      </option>
+      {% endfor %}
+    </select>
+
+    <label for="schedule_date">Schedule Date</label>
+    <input type="date" id="schedule_date" name="schedule_date" required />
+
+    <label for="schedule_start_time">Start Time</label>
+    <input type="time" id="schedule_start_time" name="schedule_start_time" required />
+
+    <label for="schedule_end_time">End Time</label>
+    <input type="time" id="schedule_end_time" name="schedule_end_time" required />
+
+    <button type="submit">Add Schedule</button>
+  </form>
+
+  <a href="{{ url_for('view_schedules') }}">View All Schedules</a>
+</div>
+{% endblock %}
